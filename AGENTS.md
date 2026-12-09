@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The Supabase schema is the user's own and pre-existing: build on its tables as they are; no new tables, no policy or grant changes unless the user asks. Why: the user forbade duplicates and security changes.
+- Data is read and written from the browser with `@/integrations/supabase/client` so the database's row-level security decides access; query definitions live in `src/lib/appraisal-data.ts`. Why: keeps one source of truth for permissions.
+- Signed-in pages live under `src/routes/_authenticated/`; components there read the person's organization and role with `useMembership()` and gate add/edit controls with `canEditRecords` (`src/lib/permissions.ts`). Why: one place for the view-only rule.
+- "Appraisal job" in the UI is the `assignments` table. Why: the user's wording differs from the schema.
