@@ -29,9 +29,9 @@ export const Route = createFileRoute("/_authenticated/clients/$clientId")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: `${loaderData?.name ?? "Client"} — Appraisal Desk` },
+      { title: `${loaderData?.name ?? "Client"} — Appraisal Dashboard` },
       { name: "description", content: "Client details, contacts and appraisal jobs." },
-      { property: "og:title", content: "Client — Appraisal Desk" },
+      { property: "og:title", content: "Client — Appraisal Dashboard" },
       { property: "og:description", content: "Client details, contacts and appraisal jobs." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

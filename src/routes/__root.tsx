@@ -83,10 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Appraisal Desk" },
+      { title: "Appraisal Dashboard" },
       { name: "description", content: "Manage appraisal clients and appraisal jobs in one place." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Appraisal Desk" },
+      { property: "og:title", content: "Appraisal Dashboard" },
       {
         property: "og:description",
         content: "Manage appraisal clients and appraisal jobs in one place.",

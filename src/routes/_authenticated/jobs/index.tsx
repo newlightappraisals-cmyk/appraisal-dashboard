@@ -21,9 +21,9 @@ export const Route = createFileRoute("/_authenticated/jobs/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(jobsQuery()),
   head: () => ({
     meta: [
-      { title: "Appraisal jobs — Appraisal Desk" },
+      { title: "Appraisal jobs — Appraisal Dashboard" },
       { name: "description", content: "Every appraisal job and where it stands." },
-      { property: "og:title", content: "Appraisal jobs — Appraisal Desk" },
+      { property: "og:title", content: "Appraisal jobs — Appraisal Dashboard" },
       { property: "og:description", content: "Every appraisal job and where it stands." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

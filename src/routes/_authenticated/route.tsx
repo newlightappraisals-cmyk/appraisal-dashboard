@@ -44,7 +44,7 @@ function SignedInLayout() {
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-6">
           <div className="flex min-w-0 items-center gap-8">
             <Link to="/jobs" className="shrink-0 font-display text-lg text-primary">
-              Appraisal Desk
+              Appraisal Dashboard
             </Link>
             <nav className="flex gap-5" aria-label="Main">
               <Link to="/jobs" className={navLink} activeProps={navLinkActive}>

@@ -9,9 +9,9 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — Appraisal Desk" },
+      { title: "Sign in — Appraisal Dashboard" },
       { name: "description", content: "Sign in to manage appraisal clients and jobs." },
-      { property: "og:title", content: "Sign in — Appraisal Desk" },
+      { property: "og:title", content: "Sign in — Appraisal Dashboard" },
       { property: "og:description", content: "Sign in to manage appraisal clients and jobs." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -58,7 +58,7 @@ function AuthPage() {
   return (
     <main className="grid min-h-screen bg-background lg:grid-cols-[1fr_1.1fr]">
       <section className="hidden flex-col justify-between bg-primary p-12 text-primary-foreground lg:flex">
-        <div className="font-display text-xl">Appraisal Desk</div>
+        <div className="font-display text-xl">Appraisal Dashboard</div>
         <div>
           <p className="max-w-md font-display text-4xl leading-tight">
             Every client and every file, in one orderly ledger.
@@ -73,7 +73,7 @@ function AuthPage() {
 
       <section className="flex items-center justify-center px-6 py-16">
         <form onSubmit={handleSubmit} className="w-full max-w-sm">
-          <div className="mb-1 font-display text-lg text-primary lg:hidden">Appraisal Desk</div>
+          <div className="mb-1 font-display text-lg text-primary lg:hidden">Appraisal Dashboard</div>
           <h1 className="font-display text-3xl tracking-tight">Sign in</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Use the email and password for your team account.

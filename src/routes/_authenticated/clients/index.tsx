@@ -26,9 +26,9 @@ export const Route = createFileRoute("/_authenticated/clients/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(clientsQuery()),
   head: () => ({
     meta: [
-      { title: "Clients — Appraisal Desk" },
+      { title: "Clients — Appraisal Dashboard" },
       { name: "description", content: "Everyone your appraisal team works for." },
-      { property: "og:title", content: "Clients — Appraisal Desk" },
+      { property: "og:title", content: "Clients — Appraisal Dashboard" },
       { property: "og:description", content: "Everyone your appraisal team works for." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
