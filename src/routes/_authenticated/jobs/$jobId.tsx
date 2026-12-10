@@ -22,7 +22,9 @@ export const Route = createFileRoute("/_authenticated/jobs/$jobId")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: `${loaderData ? `File ${loaderData.fileNo}` : "Appraisal job"} — Appraisal Dashboard` },
+      {
+        title: `${loaderData ? `File ${loaderData.fileNo}` : "Appraisal job"} — Appraisal Dashboard`,
+      },
       { name: "description", content: "Appraisal job details, fees and activity." },
       { property: "og:title", content: "Appraisal job — Appraisal Dashboard" },
       { property: "og:description", content: "Appraisal job details, fees and activity." },

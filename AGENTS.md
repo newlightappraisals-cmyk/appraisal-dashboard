@@ -35,3 +35,5 @@ use the editor.
 - Data is read and written from the browser with `@/integrations/supabase/client` so the database's row-level security decides access; query definitions live in `src/lib/appraisal-data.ts`. Why: keeps one source of truth for permissions.
 - Signed-in pages live under `src/routes/_authenticated/`; components there read the person's organization and role with `useMembership()` and gate add/edit controls with `canEditRecords` (`src/lib/permissions.ts`). Why: one place for the view-only rule.
 - "Appraisal job" in the UI is the `assignments` table. Why: the user's wording differs from the schema.
+- Rules that decide how jobs are grouped (outstanding, in progress, overdue) live in `src/lib/job-rules.ts` with tests in `src/test/job-rules.test.ts`; pages call them instead of comparing stages inline. Why: one definition for every screen.
+- The signed-in landing page is `/home`; `/` and sign-in redirect there. Why: the user asked for a home/overview page.

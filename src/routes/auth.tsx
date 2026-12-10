@@ -31,7 +31,7 @@ function AuthPage() {
   // Someone already signed in has no use for this page.
   useEffect(() => {
     void supabase.auth.getSession().then(({ data }) => {
-      if (data.session) void navigate({ to: "/jobs", replace: true });
+      if (data.session) void navigate({ to: "/home", replace: true });
     });
   }, [navigate]);
 
@@ -52,7 +52,7 @@ function AuthPage() {
       );
       return;
     }
-    await navigate({ to: "/jobs", replace: true });
+    await navigate({ to: "/home", replace: true });
   }
 
   return (
@@ -73,7 +73,9 @@ function AuthPage() {
 
       <section className="flex items-center justify-center px-6 py-16">
         <form onSubmit={handleSubmit} className="w-full max-w-sm">
-          <div className="mb-1 font-display text-lg text-primary lg:hidden">Appraisal Dashboard</div>
+          <div className="mb-1 font-display text-lg text-primary lg:hidden">
+            Appraisal Dashboard
+          </div>
           <h1 className="font-display text-3xl tracking-tight">Sign in</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Use the email and password for your team account.

@@ -184,3 +184,62 @@ export const jobEventsQuery = (jobId: string) =>
       return data ?? [];
     },
   });
+
+/** Properties whose address contains the given text, with every unit, sale and past job in their complex. */
+export const propertySearchQuery = (address: string) =>
+  queryOptions({
+    queryKey: ["properties", "search", address],
+    queryFn: async () => {
+      if (address === "") return { complexes: [], matchedLotIds: [] };
+      const pattern = `%${address.replace(/[%_\\]/g, "\\$&")}%`;
+      const [lotHits, complexHits] = await Promise.all([
+        supabase
+          .from("strata_lots")
+          .select("id, complex_id")
+          .ilike("civic_address", pattern)
+          .limit(50),
+        supabase.from("complexes").select("id").ilike("address", pattern).limit(20),
+      ]);
+      if (lotHits.error) throw new Error(lotHits.error.message);
+      if (complexHits.error) throw new Error(complexHits.error.message);
+      const complexIds = [
+        ...new Set([
+          ...lotHits.data.map((l) => l.complex_id),
+          ...complexHits.data.map((c) => c.id),
+        ]),
+      ];
+      if (complexIds.length === 0) return { complexes: [], matchedLotIds: [] };
+      const { data, error } = await supabase
+        .from("complexes")
+        .select(
+          `id, name, address, municipality, strata_plan, zoning,
+          strata_lots!strata_lots_complex_id_fkey(id, unit_no, civic_address, strata_lot_no, total_area_sf,
+            transactions!transactions_strata_lot_id_fkey(id, txn_type, completion_date, price, price_psf, area_sf_at_sale),
+            assignments!assignments_subject_lot_id_fkey(id, file_no, workflow_stage, effective_date))`,
+        )
+        .in("id", complexIds)
+        .order("address");
+      if (error) throw new Error(error.message);
+      return { complexes: data, matchedLotIds: lotHits.data.map((l) => l.id) };
+    },
+  });
+
+export const saleQuery = (saleId: string) =>
+  queryOptions({
+    queryKey: ["sales", saleId],
+    retry: false,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("transactions")
+        .select(
+          `*,
+          strata_lots!transactions_strata_lot_id_fkey(id, unit_no, civic_address, strata_lot_no, total_area_sf, clear_height_ft, grade_doors, dock_doors, office_sf, warehouse_sf, mezz_sf,
+            complexes!strata_lots_complex_id_fkey(id, name, address, municipality, strata_plan, zoning))`,
+        )
+        .eq("id", saleId)
+        .maybeSingle();
+      if (error && error.code !== "22P02") throw new Error(error.message);
+      if (!data) throw notFound();
+      return data;
+    },
+  });

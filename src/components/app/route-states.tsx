@@ -23,7 +23,13 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
   );
 }
 
-export function RecordNotFound({ what, to }: { what: string; to: "/clients" | "/jobs" }) {
+export function RecordNotFound({
+  what,
+  to,
+}: {
+  what: string;
+  to: "/clients" | "/jobs" | "/properties";
+}) {
   return (
     <div className="rounded-md border border-border bg-card p-8 text-center">
       <h2 className="font-display text-xl">{what} not found</h2>

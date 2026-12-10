@@ -40,6 +40,7 @@ export function JobFormDialog({
   organizationId,
   job,
   defaultClientId,
+  subjectLotId,
   onSaved,
 }: {
   open: boolean;
@@ -47,6 +48,8 @@ export function JobFormDialog({
   organizationId: string;
   job?: Job;
   defaultClientId?: string;
+  /** Property a new job is about. */
+  subjectLotId?: string;
   onSaved?: (jobId: string) => void;
 }) {
   const queryClient = useQueryClient();
@@ -95,7 +98,11 @@ export function JobFormDialog({
         ? supabase.from("assignments").update(values).eq("id", job.id).select("id").single()
         : supabase
             .from("assignments")
-            .insert({ ...values, organization_id: organizationId })
+            .insert({
+              ...values,
+              organization_id: organizationId,
+              ...(subjectLotId ? { subject_lot_id: subjectLotId } : {}),
+            })
             .select("id")
             .single();
       const { data, error } = await request;
